@@ -4,9 +4,6 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 
-\newcommand{\marks}[1]{\hfill[#1 marks]}
-\newcommand{\ans}{\par\noindent\textbf{Ans.}\;}
-
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 
@@ -14,25 +11,26 @@
 
 \begin{center}
 {\large\textbf{DA6701: Data Science and AI for Finance}}\\[4pt]
-Mid-Term Solutions --- April 2, 2026 --- Total: 77 marks
+\textbf{Mid-Term Test (Take-Home) Solutions}\\[10pt]
+\textbf{Name:} NAVEEN US \hspace{2cm} \textbf{Roll Number:} DA25M020
 \end{center}
 
 \hrule
-\bigskip
+\vspace{1.5em}
 
 % ---- Q1 ----
-\textbf{Q1.}\marks{2} Beta in CAPM $E(R_i) = R_f + \beta_i(E(R_m)-R_f)$ refers to:
+\textbf{Q1. Beta in CAPM $E(R_i) = R_f + \beta_i(E(R_m)-R_f)$ refers to:}
 
-\ans Beta measures the systematic risk of asset $i$ relative to the market. It is defined as
+Beta measures the systematic risk of asset $i$ relative to the market. It is defined as
 $$\beta_i = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} = \frac{\rho_{i,m}\;\sigma_i}{\sigma_m}$$
 
 It tells us how much the asset moves \emph{with} the market. $\beta=1$ means it moves in lockstep, $\beta>1$ amplifies market moves, $\beta<1$ dampens them, $\beta=0$ means no co-movement at all. The term $\beta_i(E(R_m)-R_f)$ is the risk premium for bearing systematic risk. Only systematic risk is priced in CAPM because idiosyncratic risk can be diversified away.
 
-\bigskip
+\vspace{2em}
 % ---- Q2 ----
-\textbf{Q2.}\marks{3} According to CAPM the expected return from an asset equals $R_f$. Which condition?
+\textbf{Q2. According to CAPM the expected return from an asset equals $R_f$. Which condition holds?}
 
-\ans For $E(R_i) = R_f$ we need $\beta_i = 0$. Since $\beta_i = \frac{\rho_{i,m}\,\sigma_i}{\sigma_m}$, this requires $\rho_{i,m}\,\sigma_i = 0$.
+For $E(R_i) = R_f$ we need $\beta_i = 0$. Since $\beta_i = \frac{\rho_{i,m}\,\sigma_i}{\sigma_m}$, this requires $\rho_{i,m}\,\sigma_i = 0$.
 
 \textbf{(a) Correct.} If $\rho_{i,m}=0$ then $\beta_i=0$ regardless of $\sigma_i$. The asset can be volatile on its own but if it has zero correlation with the market, CAPM gives it no risk premium. All its risk is idiosyncratic.
 
@@ -40,9 +38,11 @@ It tells us how much the asset moves \emph{with} the market. $\beta=1$ means it 
 
 \textbf{(c) Incorrect.} If $\sigma_i = \sigma_m$ then $\beta_i = \rho_{i,m}$. This is zero only if $\rho_{i,m}=0$, which is not guaranteed. E.g.\ if $\rho=1$, then $\beta=1$ and $E(R_i)=E(R_m) \neq R_f$. Having the same volatility as the market says nothing about correlation.
 
-\bigskip
+\vspace{2em}
 % ---- Q3 ----
-\textbf{Q3.}\marks{5} Alpha Fund data: $R_p=14\%$, $\beta_p=1.2$, $\sigma_p=25\%$, $R_m=12\%$, $\sigma_m=15\%$, $R_f=5\%$.
+\textbf{Q3. Alpha Fund analysis.}
+
+Given: $R_p=14\%$, $\beta_p=1.2$, $\sigma_p=25\%$, $R_m=12\%$, $\sigma_m=15\%$, $R_f=5\%$.
 
 \textbf{(a)} Required return via CAPM:
 $$E(R_p) = 5\% + 1.2(12\%-5\%) = 5\% + 8.4\% = \boxed{13.4\%}$$
@@ -53,11 +53,11 @@ $$S_{\text{fund}} = \frac{14\%-5\%}{25\%} = \frac{9}{25} = \boxed{0.36} \qquad S
 
 \textbf{(c)} Even though the fund has positive alpha (+0.6\%), its Sharpe Ratio (0.36) is lower than the market's (0.467). When the fund is your \emph{entire} portfolio, you bear all its risk --- both systematic and idiosyncratic. The Sharpe Ratio captures reward per unit of \emph{total} risk, and the market gives you more return per unit of total risk. You could leverage the market (borrow at $R_f$, buy more market) to match 14\% return at lower risk than the fund, because the market's CAL has a steeper slope. Alpha only matters when the fund is a \emph{component} of a diversified portfolio where idiosyncratic risk gets diversified away.
 
-\bigskip
+\vspace{2em}
 % ---- Q4 ----
-\textbf{Q4.}\marks{3} Key difference between weak, semi-strong, and strong EMH?
+\textbf{Q4. Key difference between weak, semi-strong, and strong EMH.}
 
-\ans They differ in what information is already reflected in prices:
+They differ in what information is already reflected in prices:
 
 \textbf{Weak form:} All past price and volume data. Implication --- technical analysis (charts, patterns) cannot beat the market. Fundamental analysis may still work.
 
@@ -67,11 +67,11 @@ $$S_{\text{fund}} = \frac{14\%-5\%}{25\%} = \frac{9}{25} = \boxed{0.36} \qquad S
 
 Each stronger form subsumes the weaker ones: Strong $\supset$ Semi-Strong $\supset$ Weak. In practice, markets are roughly semi-strong efficient. The strong form is generally rejected since insider trading does generate abnormal returns (which is why it is illegal).
 
-\bigskip
+\vspace{2em}
 % ---- Q5 ----
-\textbf{Q5.}\marks{2} Mix risky asset ($y$ units) with risk-free asset $(1-y)$ units. Expected return and variance?
+\textbf{Q5. Mix risky asset ($y$ units) with risk-free asset $(1-y)$ units. Expected return and variance.}
 
-\ans Let $\mu_a = E(R_a)$ be the expected return of the risky asset and $\sigma_a$ its std dev. $R_f$ is the risk-free rate.
+Let $\mu_a = E(R_a)$ be the expected return of the risky asset and $\sigma_a$ its std dev. $R_f$ is the risk-free rate.
 
 Expected return:
 $$E(R_p) = y\,\mu_a + (1-y)\,R_f = R_f + y(\mu_a - R_f)$$
@@ -83,11 +83,11 @@ Risk scales linearly with allocation. Eliminating $y$ gives the Capital Allocati
 $$E(R_p) = R_f + \frac{\mu_a - R_f}{\sigma_a}\;\sigma_p$$
 where $\frac{\mu_a - R_f}{\sigma_a}$ is the Sharpe Ratio (slope of the CAL).
 
-\bigskip
+\vspace{2em}
 % ---- Q6 ----
-\textbf{Q6.}\marks{2} Mix two risky assets with weights $w$ and $(1-w)$. Expected return and std dev?
+\textbf{Q6. Mix two risky assets with weights $w$ and $(1-w)$. Expected return and std dev.}
 
-\ans Expected return:
+Expected return:
 $$E(R_p) = w\,R_1 + (1-w)\,R_2$$
 
 Variance:
@@ -97,11 +97,11 @@ Std dev: $\sigma_p = \sqrt{\sigma_p^2}$
 
 Key point: for any $\rho_{12}<1$, the portfolio std dev is strictly less than the weighted average of individual std devs. That is the mathematical basis of diversification. When $\rho_{12}=-1$, risk can be driven to zero (see Q8).
 
-\bigskip
+\vspace{2em}
 % ---- Q7 ----
-\textbf{Q7.}\marks{3} Derive the minimum variance portfolio weight.
+\textbf{Q7. Derive the minimum variance portfolio weight.}
 
-\ans Starting from the variance $\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2\rho$, take derivative w.r.t.\ $w$ and set to zero:
+Starting from the variance $\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2\rho$, take derivative w.r.t.\ $w$ and set to zero:
 $$\frac{d\sigma_p^2}{dw} = 2w\sigma_1^2 - 2(1-w)\sigma_2^2 + 2(1-2w)\sigma_1\sigma_2\rho = 0$$
 
 Expanding:
@@ -115,11 +115,11 @@ $$\boxed{w_1^* = \frac{\sigma_2^2 - \sigma_1\sigma_2\rho}{\sigma_1^2 + \sigma_2^
 
 The second derivative is $2(\sigma_1^2+\sigma_2^2-2\sigma_1\sigma_2\rho) = 2\,\text{Var}(R_1-R_2) > 0$ for $\rho<1$, confirming this is a minimum.
 
-\bigskip
+\vspace{2em}
 % ---- Q8 ----
-\textbf{Q8.}\marks{3} Show perfect negative correlation gives a risk-free portfolio. Find the weights.
+\textbf{Q8. Show perfect negative correlation gives a risk-free portfolio. Find the weights.}
 
-\ans Set $\rho = -1$ in the variance formula:
+Set $\rho = -1$ in the variance formula:
 \begin{align*}
 \sigma_p^2 &= w^2\sigma_1^2 + (1-w)^2\sigma_2^2 - 2w(1-w)\sigma_1\sigma_2 \\
            &= [w\sigma_1 - (1-w)\sigma_2]^2
@@ -132,11 +132,11 @@ $$\boxed{w^* = \frac{\sigma_2}{\sigma_1+\sigma_2}, \qquad 1-w^* = \frac{\sigma_1
 
 Intuition: when $\rho=-1$ the assets move in exactly opposite directions. Weighting them inversely proportional to their volatilities makes gains in one exactly offset losses in the other, creating a perfectly hedged risk-free portfolio. By no-arbitrage this portfolio must earn $R_f$.
 
-\bigskip
+\vspace{2em}
 % ---- Q9 ----
-\textbf{Q9.}\marks{5} Double auction clearing price.
+\textbf{Q9. Double auction clearing price.}
 
-\ans The clearing price is the one that maximizes executed volume. At each candidate price, buyers willing to pay $\geq P$ and sellers willing to accept $\leq P$ can trade.
+The clearing price is the one that maximizes executed volume. At each candidate price, buyers willing to pay $\geq P$ and sellers willing to accept $\leq P$ can trade.
 
 At \textbf{\$10.00}: Buy side = B1+B2+B3+B4+B5 = 10,000. Sell side = S1+S2 = 1,500. Executed = 1,500.
 
@@ -154,11 +154,11 @@ Cancelled: B5 (5,000 shares, limit too low), S4 (4,000, wants higher price), S5 
 
 Market Open/Close price = \$10.10.
 
-\bigskip
+\vspace{2em}
 % ---- Q10 ----
-\textbf{Q10.}\marks{2} ETF NAV calculation.
+\textbf{Q10. ETF NAV calculation.}
 
-\ans Total value of one Creation Unit:
+Total value of one Creation Unit:
 \begin{align*}
 \text{Stock A:}\quad 10{,}000 \times \$150 &= \$1{,}500{,}000 \\
 \text{Stock B:}\quad 5{,}000 \times \$200 &= \$1{,}000{,}000 \\
@@ -169,11 +169,9 @@ Market Open/Close price = \$10.10.
 
 NAV per share $= \$3{,}550{,}000 \div 50{,}000 = \boxed{\$71.00}$
 
-\bigskip
+\vspace{2em}
 % ---- Q11 ----
-\textbf{Q11.}\marks{4} Effect of each factor on Call and Put option prices.
-
-\ans
+\textbf{Q11. Effect of each factor on Call and Put option prices.}
 
 \textbf{(a) Increase in stock price $S$:} Call increases, Put decreases. A higher $S$ makes calls more likely to end in-the-money ($S-K > 0$) and puts less likely ($K-S$ shrinks).
 
@@ -183,11 +181,11 @@ NAV per share $= \$3{,}550{,}000 \div 50{,}000 = \boxed{\$71.00}$
 
 \textbf{(d) Reduction in time to expiry $T$:} Both Call and Put decrease. Less time = less chance for the stock to make a big favorable move = lower ``time value'' for both options.
 
-\bigskip
+\vspace{2em}
 % ---- Q12 ----
-\textbf{Q12.}\marks{3} Bond price behavior: accretion of discount, amortization of premium.
+\textbf{Q12. Bond price behavior: accretion of discount, amortization of premium.}
 
-\ans A bond's price converges to face value at maturity. The path depends on the coupon rate vs.\ the market yield (YTM):
+A bond's price converges to face value at maturity. The path depends on the coupon rate vs.\ the market yield (YTM):
 
 \textbf{Coupon rate $<$ YTM} $\Rightarrow$ Bond price starts \emph{below} face value (bought at a discount). Over time the price gradually rises toward face value. This is called \textbf{accretion of discount}. Investors pay less upfront because the coupon is too low relative to what the market demands.
 
@@ -195,11 +193,11 @@ NAV per share $= \$3{,}550{,}000 \div 50{,}000 = \boxed{\$71.00}$
 
 \textbf{Coupon rate $\approx$ YTM} $\Rightarrow$ Bond trades \textbf{at par}. The price stays consistently close to face value throughout its life since the coupon exactly compensates for the required return.
 
-\bigskip
+\vspace{2em}
 % ---- Q13 ----
-\textbf{Q13.}\marks{3} Derive the EMI formula.
+\textbf{Q13. Derive the EMI formula.}
 
-\ans Given: principal $P$, monthly interest rate $r$, $n$ months, EMI amount $E$.
+Given: principal $P$, monthly interest rate $r$, $n$ months, EMI amount $E$.
 
 Each EMI is paid at end of month 1, 2, \ldots, $n$. The present value of all payments must equal $P$:
 $$P = \frac{E}{(1+r)} + \frac{E}{(1+r)^2} + \cdots + \frac{E}{(1+r)^n} = E\sum_{k=1}^{n}\frac{1}{(1+r)^k}$$
@@ -213,11 +211,9 @@ $$\boxed{E = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1}}$$
 
 As $n \to \infty$, $E \to Pr$ (interest-only). As $r \to 0$, $E \to P/n$ (simple division).
 
-\bigskip
+\vspace{2em}
 % ---- Q14 ----
-\textbf{Q14.}\marks{3} Insurance risk profile matching.
-
-\ans
+\textbf{Q14. Insurance risk profile matching.}
 
 \textbf{High frequency, low severity} (routine check-ups, dental cleaning, vehicle servicing) $\longrightarrow$ \textbf{Low Deductible}.\\
 These people know they will claim often. A high deductible would eat their entire benefit each time, so they need a low deductible.
@@ -228,39 +224,39 @@ Claims are big enough to clear the deductible but not catastrophic. A high co-pa
 \textbf{Low frequency, high severity} (cancer treatment, total car damage, house fire) $\longrightarrow$ \textbf{High Sum Assured}.\\
 These are ``black swan'' events. Deductibles and co-pays become irrelevant when the bill is \$100k and the insurance caps at \$50k. They need a high sum assured to cover the tail risk.
 
-\bigskip
+\vspace{2em}
 % ---- Q15 ----
-\textbf{Q15.}\marks{3} Challenges of percentile-based binning in dual modelling?
+\textbf{Q15. Challenges of percentile-based binning in dual modelling.}
 
-\ans In this method you rank everyone by predicted frequency score, split into 10 equal-sized groups (deciles by percentile), do the same for severity, and cross them to get a $10 \times 10$ risk grid.
+In this method you rank everyone by predicted frequency score, split into 10 equal-sized groups (deciles by percentile), do the same for severity, and cross them to get a $10 \times 10$ risk grid.
 
 \textbf{Challenges:} Percentile bins guarantee equal \emph{count} per bin but not equal \emph{risk range}. If the score distribution is skewed (common in insurance --- many low-risk, few high-risk), one decile might span a tiny score range while another spans a huge range, so people within the same bin can have very different risk. Also, bin boundaries shift every time the model is retrained, causing premium instability (cohort migration).
 
 \textbf{Advantages:} Every bin has the same number of policyholders, so each cohort has enough data for reliable expected cost estimates with narrow confidence intervals. No bins are ever empty. The monotone ordering of the model output is naturally preserved.
 
-\bigskip
+\vspace{2em}
 % ---- Q16 ----
-\textbf{Q16.}\marks{3} Challenges of equal-interval binning in dual modelling?
+\textbf{Q16. Challenges of equal-interval binning in dual modelling.}
 
-\ans Here you take the model's output range $[\min, \max]$ and divide it into 10 equal-width intervals, then assign people to bins by which interval their score falls in.
+Here you take the model's output range $[\min, \max]$ and divide it into 10 equal-width intervals, then assign people to bins by which interval their score falls in.
 
 \textbf{Challenges:} Insurance scores are typically right-skewed (most people are low-risk). Equal-width bins will stuff the vast majority into 1--2 low-score bins while high-score bins may have very few people or be empty entirely. Sparse bins give unreliable cost estimates. Also, the dense low-risk bins are too coarse --- they lump together people with meaningfully different risk.
 
 \textbf{Advantages:} Bin boundaries are fixed by the model's output range, not the data distribution, so they stay stable over time even when the population changes. Each bin covers the same risk spread, so people within a bin are more homogeneous in predicted score. The bins have clear, fixed meanings (e.g.\ ``predicted frequency 0.0--0.1'') which is easy to explain to regulators.
 
-\bigskip
+\vspace{2em}
 % ---- Q17 ----
-\textbf{Q17.}\marks{2} When to apply isotonic regression within bins vs across bins?
+\textbf{Q17. When to apply isotonic regression within bins vs across bins.}
 
-\ans \textbf{Within bins:} Apply when individual predictions \emph{inside} a single cohort show pricing inversions --- i.e.\ someone with higher predicted risk gets a lower premium than someone with lower predicted risk in the same bin. Isotonic regression smooths out these non-monotonicities within each cell. Typically used for severity calibration within each frequency decile.
+\textbf{Within bins:} Apply when individual predictions \emph{inside} a single cohort show pricing inversions --- i.e.\ someone with higher predicted risk gets a lower premium than someone with lower predicted risk in the same bin. Isotonic regression smooths out these non-monotonicities within each cell. Typically used for severity calibration within each frequency decile.
 
 \textbf{Across bins:} Apply when the \emph{cohort-level} expected costs $\hat{C} = \hat{\lambda}\times\hat{\mu}$ violate monotonicity across the grid --- e.g.\ a ``higher risk'' cohort ends up with lower expected cost than a ``lower risk'' one due to sampling noise. Isotonic regression across cohort means enforces globally monotone premiums.
 
-\bigskip
+\vspace{2em}
 % ---- Q18 ----
-\textbf{Q18.}\marks{3} Prediction error loss vs distribution-based loss (Tweedie) with tree-based models?
+\textbf{Q18. Prediction error loss vs distribution-based loss (Tweedie) with tree-based models.}
 
-\ans A \textbf{prediction error loss} like MSE ($L = \frac{1}{2}(y-\hat{y})^2$) just minimizes distance between prediction and actual. It makes no assumption about what the data looks like. Gradient $g_i = \hat{y}_i - y_i$, Hessian $h_i = 1$ (constant for every observation). It treats all errors the same.
+A \textbf{prediction error loss} like MSE ($L = \frac{1}{2}(y-\hat{y})^2$) just minimizes distance between prediction and actual. It makes no assumption about what the data looks like. Gradient $g_i = \hat{y}_i - y_i$, Hessian $h_i = 1$ (constant for every observation). It treats all errors the same.
 
 A \textbf{distribution-based loss} like Tweedie deviance does maximum likelihood estimation under an assumed distribution. For Tweedie ($1<p<2$), the loss is:
 $$L = -y\,\frac{e^{(1-p)F(x)}}{1-p} + \frac{e^{(2-p)F(x)}}{2-p}$$
@@ -269,11 +265,11 @@ The key difference: the Hessian $h_i$ now \emph{varies by observation}. This mea
 
 For insurance specifically, Tweedie is a compound Poisson--Gamma distribution which naturally handles the mixture of exact zeros (no claim filed) and continuous positive values (claim amounts). MSE would treat zeros and positive values uniformly, ignoring that they come from fundamentally different processes. Tweedie learns frequency and severity simultaneously through a single loss function.
 
-\bigskip
+\vspace{2em}
 % ---- Q19 ----
-\textbf{Q19.}\marks{3} Define: minimum variance frontier, GMVP, efficient frontier, tangency portfolio.
+\textbf{Q19. Define: minimum variance frontier, GMVP, efficient frontier, tangency portfolio.}
 
-\ans \textbf{Minimum Variance Frontier (MVF):} The set of all portfolios that achieve the lowest possible variance for each level of expected return. In mean--std dev space it forms a bullet-shaped curve, found by solving $\min_{\mathbf{w}} \mathbf{w}^T\Sigma\mathbf{w}$ s.t.\ $\mathbf{w}^T\boldsymbol{\mu}=\mu_p$ and $\mathbf{w}^T\mathbf{1}=1$ for each target $\mu_p$.
+\textbf{Minimum Variance Frontier (MVF):} The set of all portfolios that achieve the lowest possible variance for each level of expected return. In mean--std dev space it forms a bullet-shaped curve, found by solving $\min_{\mathbf{w}} \mathbf{w}^T\Sigma\mathbf{w}$ s.t.\ $\mathbf{w}^T\boldsymbol{\mu}=\mu_p$ and $\mathbf{w}^T\mathbf{1}=1$ for each target $\mu_p$.
 
 \textbf{Global Minimum Variance Portfolio (GMVP):} The single portfolio on the MVF with the absolute lowest variance. It sits at the leftmost tip of the bullet. Found by $\min \mathbf{w}^T\Sigma\mathbf{w}$ s.t.\ $\mathbf{w}^T\mathbf{1}=1$, giving $\mathbf{w}^* = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^T\Sigma^{-1}\mathbf{1}}$.
 
@@ -281,19 +277,19 @@ For insurance specifically, Tweedie is a compound Poisson--Gamma distribution wh
 
 \textbf{Tangency Portfolio:} When a risk-free asset at rate $R_f$ is available, draw a line from $R_f$ tangent to the efficient frontier. The point of tangency is the tangency portfolio --- it maximizes the Sharpe Ratio $\frac{\mathbf{w}^T\boldsymbol{\mu}-R_f}{\sqrt{\mathbf{w}^T\Sigma\mathbf{w}}}$. This line is the Capital Market Line (CML). Under CAPM, the tangency portfolio \emph{is} the market portfolio.
 
-\bigskip
+\vspace{2em}
 % ---- Q20 ----
-\textbf{Q20.}\marks{3} Ex-post vs ex-ante in optimal portfolio construction?
+\textbf{Q20. Ex-post vs ex-ante in optimal portfolio construction.}
 
-\ans \textbf{Ex-post (``after the fact''):} Use historical data to estimate $\boldsymbol{\mu}$ and $\Sigma$, then plug into Markowitz optimization. Problem: Markowitz is an ``error maximizer'' --- small estimation errors in means/covariances lead to extreme, unstable weights. Solutions include regularization (Ledoit--Wolf shrinkage of $\Sigma$) and HRP (bypasses mean estimation entirely, uses hierarchical clustering + inverse variance allocation).
+\textbf{Ex-post (``after the fact''):} Use historical data to estimate $\boldsymbol{\mu}$ and $\Sigma$, then plug into Markowitz optimization. Problem: Markowitz is an ``error maximizer'' --- small estimation errors in means/covariances lead to extreme, unstable weights. Solutions include regularization (Ledoit--Wolf shrinkage of $\Sigma$) and HRP (bypasses mean estimation entirely, uses hierarchical clustering + inverse variance allocation).
 
 \textbf{Ex-ante (``before the fact''):} Use forward-looking predictions instead of raw historical estimates. Two flavors: (1) \emph{Predict-then-optimize} --- use ML models to predict future $\hat{\boldsymbol{\mu}}$, $\hat{\Sigma}$, then optimize. (2) \emph{End-to-end} (e.g.\ reinforcement learning) --- directly learn the mapping from market state to portfolio weights, optimizing the portfolio objective (e.g.\ Sharpe ratio) as the reward. Advantage: can capture non-stationarity, regime changes, and alternative data that purely historical methods miss.
 
-\bigskip
+\vspace{2em}
 % ---- Q21 ----
-\textbf{Q21.}\marks{3} Purpose and four steps of Hierarchical Risk Parity (HRP).
+\textbf{Q21. Purpose and four steps of Hierarchical Risk Parity (HRP).}
 
-\ans \textbf{Purpose:} HRP avoids the main failures of Markowitz: (1) no need to estimate expected returns (noisy), (2) no need to invert the covariance matrix (ill-conditioned), (3) not sensitive to estimation errors. It uses only the covariance/correlation matrix and never inverts it.
+\textbf{Purpose:} HRP avoids the main failures of Markowitz: (1) no need to estimate expected returns (noisy), (2) no need to invert the covariance matrix (ill-conditioned), (3) not sensitive to estimation errors. It uses only the covariance/correlation matrix and never inverts it.
 
 \textbf{Step 1 --- Hierarchical Clustering:} Compute distances from correlations: $d(i,j) = \sqrt{\frac{1}{2}(1-\rho_{ij})}$. Run agglomerative clustering to build a dendrogram grouping similar assets.
 
@@ -303,11 +299,11 @@ For insurance specifically, Tweedie is a compound Poisson--Gamma distribution wh
 
 \textbf{Step 4 --- Recursive Bisection:} Start with all assets in one group (weight = 1). Split into left/right halves. Allocate weight using inverse variance parity --- the half with lower variance gets more weight: $\alpha = 1 - \frac{\tilde{V}_1}{\tilde{V}_1+\tilde{V}_2}$. Recurse until you reach individual assets.
 
-\bigskip
+\vspace{2em}
 % ---- Q22 ----
-\textbf{Q22.}\marks{2} Why is Lasso better than Ridge for the replicating portfolio problem?
+\textbf{Q22. Why is Lasso better than Ridge for the replicating portfolio problem?}
 
-\ans The goal of a replicating portfolio is to replicate an index using a \emph{small subset} of assets. We need a sparse weight vector --- most weights should be exactly zero.
+The goal of a replicating portfolio is to replicate an index using a \emph{small subset} of assets. We need a sparse weight vector --- most weights should be exactly zero.
 
 Lasso ($L_1$: $\lambda\sum|w_j|$) produces exact zeros in the weight vector, performing automatic feature selection. You get a tradeable portfolio with only a few nonzero holdings.
 
@@ -315,11 +311,11 @@ Ridge ($L_2$: $\lambda\sum w_j^2$) shrinks weights toward zero but never makes t
 
 The replicating portfolio problem is fundamentally about variable selection (which few assets best replicate the target?), and Lasso's diamond-shaped constraint geometry naturally produces sparse solutions at the corners. Ridge is better suited for covariance regularization (Ledoit--Wolf) where the goal is stabilizing $\Sigma$, not selecting assets.
 
-\bigskip
+\vspace{2em}
 % ---- Q23 ----
-\textbf{Q23.}\marks{3} Communality-based vs latent factor mapping in autoencoders for replication.
+\textbf{Q23. Communality-based vs latent factor mapping in autoencoders for replication.}
 
-\ans Both use autoencoders but select assets differently.
+Both use autoencoders but select assets differently.
 
 \textbf{Communality-based:} Train an autoencoder on all asset returns. For each asset, compute communality $= 1 - \text{reconstruction error}$. High communality means the asset's behavior is well-explained by the common factors the autoencoder learned. Pick the $k$ assets with highest communality --- the most ``representative'' stocks. Problem: these assets may all be highly correlated with each other since they all load on the same dominant factor. You get redundancy.
 
@@ -327,11 +323,11 @@ The replicating portfolio problem is fundamentally about variable selection (whi
 
 \textbf{Key difference:} Communality picks the best ``average citizens'' (most explained by common factors). Latent factor mapping picks the best ``ambassadors'' for each individual factor. The latter gives a more diversified replicating portfolio.
 
-\bigskip
+\vspace{2em}
 % ---- Q24 ----
-\textbf{Q24.}\marks{3} Grow INR 10L to 12L in one year. Uniform distributions.
+\textbf{Q24. Grow INR 10L to 12L in one year. Uniform distributions.}
 
-\ans Required return: $r^* = (12-10)/10 = 20\%$.
+Required return: $r^* = (12-10)/10 = 20\%$.
 
 \textbf{Asset X:} $R_X \sim \text{Uniform}(4\%, 8\%)$. Maximum possible return is 8\%, which is less than 20\%.
 $$P(R_X \geq 20\%) = 0$$
@@ -342,11 +338,11 @@ $$P(R_Y \geq 20\%) = \frac{30\%-20\%}{30\%-(-10\%)} = \frac{10}{40} = \boxed{25\
 
 Asset Y is the only viable choice. Even though it is ``riskier'' (wider range, includes negative returns), it is the only one with any chance of hitting the target. This illustrates goal-centric investing: the right asset depends on the goal. A low-volatility asset is not always best --- if the goal is ambitious, you need enough upside, even at the cost of more volatility.
 
-\bigskip
+\vspace{2em}
 % ---- Q25 ----
-\textbf{Q25.}\marks{3} Maximize terminal wealth over 20 years. Normal returns.
+\textbf{Q25. Maximize terminal wealth over 20 years. Normal returns.}
 
-\ans Asset X: $\mu=6\%$, $\sigma=2\%$. Asset Y: $\mu=10\%$, $\sigma=15\%$.
+Asset X: $\mu=6\%$, $\sigma=2\%$. Asset Y: $\mu=10\%$, $\sigma=15\%$.
 
 Over 20 years:
 \begin{align*}
@@ -358,11 +354,11 @@ Expected terminal wealth: $X$ gives $W_0 \times 1.06^{20} \approx 3.2\times$ gro
 
 \textbf{Choice: Asset Y.} The objective is to \emph{maximize} terminal wealth, not minimize risk. Over 20 years the signal ($\mu t = 200\%$) dominates the noise ($\sigma\sqrt{t} = 67\%$). The ``time reduces risk'' principle (Q26) means the long horizon works in favor of the high-return, high-volatility asset. Asset Y's compounding advantage over 20 years is enormous. If the goal were to guarantee a specific target we would need more careful analysis, but for pure wealth maximization the higher-return asset wins over a long horizon.
 
-\bigskip
+\vspace{2em}
 % ---- Q26 ----
-\textbf{Q26.}\marks{3} Derive why ``time reduces risk'' in goal-centric investing.
+\textbf{Q26. Derive why ``time reduces risk'' in goal-centric investing.}
 
-\ans Assume i.i.d.\ annual log returns with mean $\mu$ and std dev $\sigma$. Over $t$ years:
+Assume i.i.d.\ annual log returns with mean $\mu$ and std dev $\sigma$. Over $t$ years:
 
 Expected cumulative return grows linearly: $E[\text{cum.\ return}] = \mu \cdot t$
 
