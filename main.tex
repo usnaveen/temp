@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---- Packages ----
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% ---- Page Style ----
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{DA6701 -- Mid-Term Solutions}
+\lhead{Data Science and AI for Finance}
+\cfoot{\thepage}
+
+% ---- Title Formatting ----
+\titleformat{\section}{\large\bfseries}{Question \thesection}{0.5em}{}
+\titleformat{\subsection}[runin]{\bfseries}{(\alph{subsection})}{0.5em}{}
+
+% ---- Custom Commands ----
+\newcommand{\marks}[1]{\hfill\textbf{[#1 marks]}}
+\newcommand{\answer}{\par\noindent\textbf{Answer:}\par\noindent}
+
+\begin{document}
+
+% ---- Title Page ----
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries DA6701: Data Science and AI for Finance\par}
+\vspace{0.5cm}
+{\Large Mid-Term Test (Take-Home)\par}
+\vspace{0.3cm}
+{\Large April 2, 2026\par}
+\vspace{1cm}
+{\large\bfseries Total Marks: 77\par}
+\vspace{2cm}
+{\Large\textbf{Solutions}\par}
+\vspace{1cm}
+{\large Indian Institute of Technology Madras\par}
+{\large Department of Data Science and AI\par}
+{\large Wadhwani School of Data Science and AI\par}
+\vfill
+\end{titlepage}
+
+\setcounter{page}{1}
+
+% =====================================================
+% QUESTION 1
+% =====================================================
+\section{Beta in CAPM \marks{2}}
+
+Beta in CAPM $E(R_i) = R_f + \beta_i(E(R_m) - R_f)$ refers to:
+
+\answer
+
+Beta ($\beta_i$) measures the \textbf{systematic risk} of asset $i$ relative to the market portfolio. It is defined as:
+\[
+\beta_i = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} = \frac{\sigma_{i,m}}{\sigma_m^2}
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}[nosep]
+    \item $\beta_i$ captures how much the asset's return moves \emph{with} the market.
+    \item $\beta_i = 1$: the asset moves in lockstep with the market.
+    \item $\beta_i > 1$: the asset amplifies market movements (more volatile than the market).
+    \item $\beta_i < 1$: the asset dampens market movements (less volatile than the market).
+    \item $\beta_i = 0$: the asset has no systematic risk (behaves like a risk-free asset in terms of market co-movement).
+\end{itemize}
+
+The term $\beta_i(E(R_m) - R_f)$ is the \textbf{risk premium} demanded by investors for bearing the systematic risk of asset $i$. Beta is the \emph{only} risk that is priced in CAPM because idiosyncratic (unsystematic) risk can be diversified away.
+
+\bigskip
+% =====================================================
+% QUESTION 2
+% =====================================================
+\section{CAPM: When Expected Return Equals Risk-Free Rate \marks{3}}
+
+According to CAPM, we find that the theoretical return we should expect from an asset is equal to the risk-free interest rate. This implies that:
+\begin{enumerate}[label=\alph*.]
+    \item The correlation of the asset to the market has to be 0.
+    \item The volatility of the asset has to be 0 (it is a risk-free asset).
+    \item The volatility of the asset has to be equal to the volatility of the market.
+\end{enumerate}
+
+\answer
+
+From CAPM: $E(R_i) = R_f + \beta_i(E(R_m) - R_f)$.
+
+For $E(R_i) = R_f$, we need $\beta_i = 0$, i.e.:
+\[
+\beta_i = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)} = \frac{\rho_{i,m}\,\sigma_i\,\sigma_m}{\sigma_m^2} = \frac{\rho_{i,m}\,\sigma_i}{\sigma_m} = 0
+\]
+
+\textbf{(a) Correct.} If $\rho_{i,m} = 0$, then $\beta_i = \frac{0 \cdot \sigma_i}{\sigma_m} = 0$, so $E(R_i) = R_f$. The asset can still have nonzero volatility $\sigma_i$, but since it has zero correlation with the market, CAPM assigns it no risk premium. All its risk is idiosyncratic and diversifiable.
+
+\textbf{(b) Incorrect.} If $\sigma_i = 0$, then $\beta_i = 0$ and $E(R_i) = R_f$. Mathematically this works, but the statement claims ``it is a risk-free asset.'' This is a \emph{sufficient} but \emph{not necessary} condition. An asset can have $\sigma_i > 0$ and still earn $R_f$ if $\rho_{i,m} = 0$. Thus, the reasoning behind (b) is too restrictive.
+
+\textbf{(c) Incorrect.} If $\sigma_i = \sigma_m$, then $\beta_i = \frac{\rho_{i,m}\,\sigma_m}{\sigma_m} = \rho_{i,m}$. This equals zero only if $\rho_{i,m} = 0$, which is not guaranteed. For example, if $\rho_{i,m} = 1$, then $\beta_i = 1$ and $E(R_i) = E(R_m) \neq R_f$. Having the same volatility as the market says nothing about correlation, so this condition is neither necessary nor sufficient.
+
+\bigskip
+% =====================================================
+% QUESTION 4
+% =====================================================
+\section*{Question 4: Efficient Market Hypothesis \marks{3}}
+\addcontentsline{toc}{section}{Question 4}
+\setcounter{section}{4}
+
+What is the key difference between the weak, semi-strong and strong forms of the efficient market hypothesis?
+
+\answer
+
+The three forms differ in \textbf{which information set} is already reflected in prices:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{3cm}p{4.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{Form} & \textbf{Information Reflected in Prices} & \textbf{Implication} \\
+\midrule
+\textbf{Weak} & All \emph{past} price and volume data (historical trading information) & Technical analysis (charting, patterns) cannot generate excess returns. Fundamental analysis may still work. \\
+\textbf{Semi-Strong} & All \emph{publicly available} information (financial statements, news, earnings, macro data) & Neither technical nor fundamental analysis can generate excess returns. Only insider information could help. \\
+\textbf{Strong} & \emph{All} information, including private/insider information & No one---not even insiders---can consistently earn excess returns. Markets are perfectly efficient. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each stronger form \emph{subsumes} the weaker ones: Strong $\supset$ Semi-Strong $\supset$ Weak.
+
+In practice, most financial economists believe markets are approximately semi-strong efficient. The strong form is generally rejected because insider trading has been shown to generate abnormal returns (which is why it is illegal).
+
+\bigskip
+% =====================================================
+% QUESTION 11
+% =====================================================
+\section*{Question 11: Effect of Factors on Option Prices \marks{4}}
+\addcontentsline{toc}{section}{Question 11}
+\setcounter{section}{11}
+
+Explain the independent effect of each of the following factors on Call and Put option prices:
+
+\answer
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.5cm}cc p{5.5cm}@{}}
+\toprule
+\textbf{Factor} & \textbf{Call} & \textbf{Put} & \textbf{Reasoning} \\
+\midrule
+(a) Increase in stock price $S$ & $\uparrow$ & $\downarrow$ & A higher $S$ makes calls more likely to finish in-the-money (payoff $= S - K$) and puts less likely (payoff $= K - S$). \\
+(b) Increase in volatility $\sigma$ & $\uparrow$ & $\uparrow$ & Higher volatility increases the probability of large moves in \emph{both} directions. Since options have asymmetric payoffs (limited downside at zero, unlimited upside), both calls and puts benefit. \\
+(c) Increase in interest rate $r$ & $\uparrow$ & $\downarrow$ & A higher $r$ reduces the present value of the strike price $K$. For calls (paying $K$ in the future), this is beneficial. For puts (receiving $K$ in the future), this is harmful. \\
+(d) Reduction in time to expiry $T$ & $\downarrow$ & $\downarrow$ & Less time means less chance for the underlying to make large favorable moves. This reduces the ``time value'' component of both calls and puts (all else equal). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+% =====================================================
+% QUESTION 12
+% =====================================================
+\section*{Question 12: Bond Price Behavior \marks{3}}
+\addcontentsline{toc}{section}{Question 12}
+\setcounter{section}{12}
+
+A bond's price will eventually become the face value at expiry. Under what conditions will the bond price start below the face value and exhibit ``accretion of discount'' and when will the price start above the face value and exhibit ``amortization of premium''? When will the bond price stay consistently close to the face value?
+
+\answer
+
+\textbf{1. Accretion of Discount} (Bond price starts \emph{below} face value):
+
+This occurs when the bond's \textbf{coupon rate $<$ market yield} (YTM). Since the bond pays less than the market demands, investors pay less than face value. As the bond approaches maturity, its price \emph{gradually rises} (accretes) toward the face value. The bond was purchased at a \textbf{discount}.
+
+\textbf{2. Amortization of Premium} (Bond price starts \emph{above} face value):
+
+This occurs when the bond's \textbf{coupon rate $>$ market yield} (YTM). Since the bond pays more than the market demands, investors pay a premium. As the bond approaches maturity, its price \emph{gradually falls} (amortizes) toward the face value. The bond was purchased at a \textbf{premium}.
+
+\textbf{3. Price stays close to face value:}
+
+This occurs when the bond's \textbf{coupon rate $\approx$ market yield} (YTM). The bond is trading \textbf{at par}. Since the coupon payments exactly compensate for the market's required return, there is no discount or premium to resolve, and the price remains near the face value throughout the bond's life.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Condition} & \textbf{Initial Price vs Face} & \textbf{Price Path} \\
+\midrule
+Coupon $<$ YTM & Below (Discount) & Rises toward face value (Accretion) \\
+Coupon $>$ YTM & Above (Premium) & Falls toward face value (Amortization) \\
+Coupon $=$ YTM & At Par & Stays near face value \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+% =====================================================
+% QUESTION 14
+% =====================================================
+\section*{Question 14: Insurance Risk Profile Matching \marks{3}}
+\addcontentsline{toc}{section}{Question 14}
+\setcounter{section}{14}
+
+Match the following by connecting a line from Column A (Risk Profile) to B (Scenario) to C (Insurance Preference).
+
+\answer
+
+The correct matching is:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3.8cm}p{4.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Risk Profile} & \textbf{Scenario} & \textbf{Insurance Preference} \\
+\midrule
+\textbf{High frequency, low severity} & Regular expenses like annual health check-ups, dental cleaning, or routine vehicle servicing & \textbf{Low Deductible} \\
+\midrule
+\textbf{Moderate frequency, moderate severity} & Medium-sized shocks like a fracture treatment, appendix surgery, or two-wheeler accident repair & \textbf{Low Co-pay} \\
+\midrule
+\textbf{Low frequency, high severity} & Rare but very large losses like cancer treatment, total car damage, or house fire & \textbf{High Sum Assured} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reasoning} (from slides):
+\begin{itemize}[nosep]
+    \item \textbf{High frequency, low severity} (``The High Frequency User''): These individuals \emph{know} they will claim frequently (routine maintenance). A high deductible would eat their entire benefit, so they prefer a \textbf{low deductible}.
+    \item \textbf{Moderate frequency, moderate severity} (``The Balanced User''): Claims are big enough to clear the deductible but not catastrophic. A high co-pay (e.g., 20\% of \$10k) would double their expected loss, so they prefer a \textbf{low co-pay}.
+    \item \textbf{Low frequency, high severity} (``The Black Swan User''): Major events like cancer or house fire. Deductibles and co-pays are irrelevant when the bill is \$100k and the cap is \$50k. They need a \textbf{high sum assured} to cover the ``tail risk.''
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 18
+% =====================================================
+\section*{Question 18: Prediction Error Loss vs Tweedie with GBDT \marks{3}}
+\addcontentsline{toc}{section}{Question 18}
+\setcounter{section}{18}
+
+What is the fundamental difference between a prediction error loss function and one that uses a distribution (like the Tweedie distribution in insurance) with tree-based predictors?
+
+\answer
+
+\textbf{Prediction Error Loss} (e.g., MSE: $L = \frac{1}{2}(y - \hat{y})^2$):
+\begin{itemize}[nosep]
+    \item Treats the problem as point estimation: minimize the distance between prediction and actual.
+    \item Gradient: $g_i = \hat{y}_i - y_i$, Hessian: $h_i = 1$ (constant).
+    \item Makes no assumption about the \emph{distribution} of the target variable.
+    \item Penalizes all errors symmetrically regardless of the data-generating process.
+\end{itemize}
+
+\textbf{Distribution-Based Loss} (e.g., Tweedie deviance):
+\begin{itemize}[nosep]
+    \item Treats the problem as \emph{maximum likelihood estimation} under an assumed data distribution.
+    \item The Tweedie loss for power parameter $1 < p < 2$:
+    \[
+    L = -y\,\frac{e^{(1-p)F(x)}}{1-p} + \frac{e^{(2-p)F(x)}}{2-p}
+    \]
+    \item Gradient: $g_i = -y_i\,e^{(1-p)F(x)} + e^{(2-p)F(x)}$
+    \item Hessian: $h_i = -y_i(1-p)\,e^{(1-p)F(x)} + (2-p)\,e^{(2-p)F(x)}$
+    \item The Hessian \textbf{varies by observation}, meaning the model adapts its step sizes based on the local curvature of the loss landscape.
+\end{itemize}
+
+\textbf{Key Difference:} A distribution-based loss encodes \emph{structural knowledge} about the data. For insurance claims:
+\begin{itemize}[nosep]
+    \item The Tweedie distribution (compound Poisson--Gamma) naturally handles the mixture of \textbf{exact zeros} (no claim) and \textbf{continuous positive values} (claim amounts).
+    \item The model simultaneously learns frequency and severity through a single loss function.
+    \item MSE would treat zeros and positive values uniformly, ignoring the fundamentally different data-generating processes.
+\end{itemize}
+
+In LightGBM/GBDT, this manifests in the leaf split computation: $\max \frac{(\sum g_i)^2}{\sum h_i + \lambda}$. With Tweedie, the variance information in $h_i$ guides splits to be more informative about the actual risk structure.
+
+\bigskip
+% =====================================================
+% QUESTION 19
+% =====================================================
+\section*{Question 19: MPT and CAPM Key Concepts \marks{3}}
+\addcontentsline{toc}{section}{Question 19}
+\setcounter{section}{19}
+
+In MPT and CAPM, what is the minimum variance frontier, global minimum variance portfolio, efficient frontier, and the tangency portfolio?
+
+\answer
+
+\textbf{1. Minimum Variance Frontier (MVF):}
+
+The set of all portfolios that achieve the \emph{lowest possible variance} for each level of expected return. In mean--standard deviation space, it forms a bullet-shaped (hyperbolic) curve. It is obtained by solving, for each target return $\mu_p$:
+\[
+\min_{\mathbf{w}} \;\mathbf{w}^T \boldsymbol{\Sigma} \mathbf{w} \quad \text{s.t.} \quad \mathbf{w}^T \boldsymbol{\mu} = \mu_p, \quad \mathbf{w}^T \mathbf{1} = 1
+\]
+
+\textbf{2. Global Minimum Variance Portfolio (GMVP):}
+
+The single portfolio on the MVF with the \emph{absolute lowest variance} across all possible expected returns. It sits at the leftmost point (tip) of the bullet. It is found by solving:
+\[
+\min_{\mathbf{w}} \;\mathbf{w}^T \boldsymbol{\Sigma} \mathbf{w} \quad \text{s.t.} \quad \mathbf{w}^T \mathbf{1} = 1
+\]
+giving $\mathbf{w}^* = \frac{\boldsymbol{\Sigma}^{-1}\mathbf{1}}{\mathbf{1}^T\boldsymbol{\Sigma}^{-1}\mathbf{1}}$.
+
+\textbf{3. Efficient Frontier:}
+
+The \emph{upper half} of the MVF---all portfolios on the frontier that lie \emph{at or above} the GMVP. These are the only rational choices: for each level of risk, they offer the maximum return. No rational investor would choose a portfolio on the lower half (same risk, lower return).
+
+\textbf{4. Tangency Portfolio:}
+
+When a risk-free asset at rate $R_f$ is introduced, the optimal risky portfolio is the one where the \textbf{Capital Allocation Line (CAL)} from $R_f$ is \emph{tangent} to the efficient frontier. This tangent point is the \textbf{tangency portfolio}---it maximizes the Sharpe Ratio:
+\[
+\max_{\mathbf{w}} \;\frac{\mathbf{w}^T\boldsymbol{\mu} - R_f}{\sqrt{\mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w}}}
+\]
+
+The line from $R_f$ through the tangency portfolio is the \textbf{Capital Market Line (CML)}. Under CAPM assumptions, the tangency portfolio \emph{is} the market portfolio.
+
+\bigskip
+% =====================================================
+% QUESTION 20
+% =====================================================
+\section*{Question 20: Ex-Post vs Ex-Ante Approaches \marks{3}}
+\addcontentsline{toc}{section}{Question 20}
+\setcounter{section}{20}
+
+What do ex-post and ex-ante approaches mean in solving the optimal portfolio problem?
+
+\answer
+
+\textbf{Ex-Post (``After the Fact''):}
+\begin{itemize}[nosep]
+    \item Uses \emph{historical} data to estimate the inputs ($\boldsymbol{\mu}$, $\boldsymbol{\Sigma}$) and then applies Markowitz optimization.
+    \item The classical approach: compute sample means, covariances from past returns, then solve $\min \mathbf{w}^T\boldsymbol{\Sigma}\mathbf{w}$.
+    \item \textbf{Problem:} Markowitz optimization is an ``error maximizer''---it overweights assets with overestimated returns and underestimated risk. Small estimation errors in $\boldsymbol{\mu}$ and $\boldsymbol{\Sigma}$ lead to extreme, unstable weights.
+    \item \textbf{Solutions:}
+    \begin{itemize}[nosep]
+        \item \emph{Regularization}: Ledoit--Wolf shrinkage of the covariance matrix (shrink sample covariance toward a structured target like the identity matrix, reducing estimation error).
+        \item \emph{HRP}: Bypass mean estimation entirely; use hierarchical clustering on the correlation matrix and allocate by inverse variance through recursive bisection.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Ex-Ante (``Before the Fact''):}
+\begin{itemize}[nosep]
+    \item Uses \emph{forward-looking predictions} (forecasts, models) rather than raw historical estimates.
+    \item \textbf{Predict-then-Optimize}: Use ML models (regression, neural networks) to \emph{predict} future returns $\hat{\boldsymbol{\mu}}$ and covariances $\hat{\boldsymbol{\Sigma}}$, then feed these predictions into the optimizer.
+    \item \textbf{End-to-End (e.g., Reinforcement Learning)}: Skip the two-step process entirely; directly learn the mapping from market state to portfolio weights by optimizing the portfolio objective (e.g., Sharpe ratio) as the reward signal.
+    \item \textbf{Advantage:} Can incorporate non-stationarity, regime changes, and alternative data that purely historical methods miss.
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 21
+% =====================================================
+\section*{Question 21: Hierarchical Risk Parity (HRP) \marks{3}}
+\addcontentsline{toc}{section}{Question 21}
+\setcounter{section}{21}
+
+Describe the purpose and the four steps (three + one optional step) of Hierarchical Risk Parity.
+
+\answer
+
+\textbf{Purpose:} HRP is an alternative to Markowitz optimization that addresses its key failures: (1) the need to estimate expected returns (which are notoriously noisy), (2) the need to invert the covariance matrix (which is ill-conditioned when assets outnumber observations), and (3) extreme sensitivity to estimation errors. HRP uses only the \emph{covariance/correlation matrix} (no expected returns) and never inverts it.
+
+\textbf{The Four Steps:}
+
+\textbf{Step 1: Hierarchical Clustering (Tree Construction)}
+\begin{itemize}[nosep]
+    \item Compute a distance matrix from the correlation matrix: $d(i,j) = \sqrt{\frac{1}{2}(1-\rho_{ij})}$.
+    \item Apply agglomerative (bottom-up) clustering to group similar assets together.
+    \item Result: a dendrogram (tree) capturing the hierarchical structure of asset relationships.
+\end{itemize}
+
+\textbf{Step 2 (Optional): Clustering-Based Allocation}
+\begin{itemize}[nosep]
+    \item Cut the dendrogram at a chosen level to form discrete clusters.
+    \item First allocate across clusters, then within clusters.
+    \item This adds an extra layer of diversification control.
+\end{itemize}
+
+\textbf{Step 3: Quasi-Diagonalization (Matrix Seriation)}
+\begin{itemize}[nosep]
+    \item Reorder the rows and columns of the covariance matrix according to the clustering hierarchy.
+    \item After reordering, similar (highly correlated) assets are placed next to each other.
+    \item The covariance matrix becomes approximately block-diagonal---large covariances cluster near the diagonal.
+\end{itemize}
+
+\textbf{Step 4: Recursive Bisection (Weight Allocation)}
+\begin{itemize}[nosep]
+    \item Start with all assets in one group, weight = 1.
+    \item Split into two sub-groups (left and right halves of the reordered list).
+    \item Allocate weight between the halves using \textbf{inverse variance parity}: the half with lower variance gets more weight.
+    \[
+    \alpha_i = 1 - \frac{\tilde{V}_i}{\tilde{V}_1 + \tilde{V}_2}, \quad \text{where } \tilde{V}_i = \text{variance of sub-cluster } i
+    \]
+    \item Recurse on each half until individual assets are reached.
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 22
+% =====================================================
+\section*{Question 22: Lasso vs Ridge for Replicating Portfolios \marks{2}}
+\addcontentsline{toc}{section}{Question 22}
+\setcounter{section}{22}
+
+Explain why Lasso is better suited than Ridge regression for the replicating portfolio problem.
+
+\answer
+
+In the replicating portfolio problem, we want to replicate the returns of a target portfolio (or index) using a \emph{small subset} of available assets. The weight vector $\mathbf{w}$ should be \textbf{sparse}---most weights should be exactly zero (we don't want to hold hundreds of stocks).
+
+\textbf{Lasso} ($L_1$ penalty: $\lambda\sum|w_j|$):
+\begin{itemize}[nosep]
+    \item The $L_1$ penalty produces \textbf{exact zeros} in the weight vector---it performs automatic \textbf{feature selection}.
+    \item This directly gives a sparse portfolio: only a handful of assets get nonzero weights.
+    \item Result: a \emph{tradeable}, parsimonious replicating portfolio with low transaction costs and operational simplicity.
+\end{itemize}
+
+\textbf{Ridge} ($L_2$ penalty: $\lambda\sum w_j^2$):
+\begin{itemize}[nosep]
+    \item The $L_2$ penalty \textbf{shrinks} weights toward zero but never makes them \emph{exactly} zero.
+    \item All assets retain small, nonzero weights.
+    \item Result: the ``replicating portfolio'' would require holding \emph{every} asset in the universe---defeating the purpose of replication.
+\end{itemize}
+
+\textbf{Bottom line:} The replicating portfolio problem is fundamentally a \emph{variable selection} problem (which few assets best replicate the target?). Lasso's $L_1$ geometry (diamond-shaped constraint set with corners on the axes) naturally produces sparse solutions at the corners, while Ridge's $L_2$ geometry (circular constraint set) does not.
+
+Note: Ridge (Ledoit--Wolf shrinkage) is better suited for the \emph{covariance estimation} problem in Markowitz optimization, where the goal is regularizing $\boldsymbol{\Sigma}$ rather than selecting assets.
+
+\bigskip
+% =====================================================
+% QUESTION 23
+% =====================================================
+\section*{Question 23: Communality vs Latent Factor Mapping in Autoencoders \marks{3}}
+\addcontentsline{toc}{section}{Question 23}
+\setcounter{section}{23}
+
+Describe how communality-based approaches are different from latent factor mapping strategies when using autoencoders for the replicating portfolio problem.
+
+\answer
+
+Both approaches use autoencoders to solve the replicating portfolio problem, but they differ in \emph{what they select and why}:
+
+\textbf{Communality-Based Approach:}
+\begin{itemize}[nosep]
+    \item \textbf{Goal:} Select assets that share the most \emph{common variance} with the broader universe.
+    \item \textbf{Method:} Train an autoencoder on all asset returns. For each asset $j$, compute its \textbf{communality} $= 1 - \text{(reconstruction error for asset } j\text{)}$. High communality means the asset's behavior is well-explained by the common factors the autoencoder has learned.
+    \item \textbf{Selection:} Pick the $k$ assets with the \emph{highest communality}---these are the most ``representative'' of the overall market structure.
+    \item \textbf{Analogy:} Like PCA, this focuses on \emph{shared variance}. Assets with high communality are those whose returns are most driven by systematic factors.
+    \item \textbf{Limitation:} Selected assets may be highly correlated with each other (they all capture the same dominant factor), leading to redundancy.
+\end{itemize}
+
+\textbf{Latent Factor Mapping Approach:}
+\begin{itemize}[nosep]
+    \item \textbf{Goal:} Ensure each \emph{latent factor} (bottleneck neuron) in the autoencoder is represented by a distinct real asset.
+    \item \textbf{Method:} Train the autoencoder and examine the encoder weights (or activations). For each bottleneck neuron $z_k$, identify which real asset $j$ has the \emph{strongest loading} (highest activation / weight) on that neuron.
+    \item \textbf{Selection:} Pick one asset per latent factor---the asset most closely aligned with each independent dimension of variation.
+    \item \textbf{Advantage:} Guarantees \textbf{diversification by construction}---each selected asset represents a different underlying factor (e.g., one for market beta, one for sector rotation, one for momentum).
+    \item \textbf{Analogy:} Like selecting one stock per principal component direction.
+\end{itemize}
+
+\textbf{Key Difference:} Communality selects assets that are \emph{most explained by} the common factors (best ``average citizens''). Latent factor mapping selects assets that best \emph{represent each individual factor} (best ``ambassadors'' for each dimension). The latter produces a more diversified replicating portfolio.
+
+\bigskip
+% =====================================================
+% QUESTION 15
+% =====================================================
+\section*{Question 15: Percentile-Based Binning Challenges \marks{3}}
+\addcontentsline{toc}{section}{Question 15}
+\setcounter{section}{15}
+
+In the dual modelling approach, what are the challenges of binning individuals by frequency and severity model deciles where the model outputs are ordered, and the percentile of individuals $[0, 10, 20\text{th} \ldots \text{percentiles}]$ for each model are used to create bins? What are the advantages?
+
+\answer
+
+\textbf{Method:} Rank all individuals by predicted frequency score, split into 10 equal-sized groups (deciles by percentile). Do the same for predicted severity. Cross them to form a $10 \times 10$ risk grid (100 cohorts), each with expected cost $\hat{C} = \hat{\lambda} \times \hat{\mu}$.
+
+\textbf{Challenges:}
+\begin{itemize}[nosep]
+    \item \textbf{Unequal risk spread within bins:} Percentile bins guarantee equal \emph{count} per bin but NOT equal \emph{risk range}. If the predicted score distribution is skewed (common in insurance---many low-risk, few high-risk), one decile might span a tiny score range while another spans a huge range. Individuals within the same bin may have very different actual risk levels.
+    \item \textbf{Instability at bin boundaries:} Small changes in the model can shift an individual from one percentile bin to another, causing premium jumps (cohort migration).
+    \item \textbf{Model-dependent boundaries:} The bin edges change every time the model is retrained, making it hard to maintain consistent pricing over time.
+\end{itemize}
+
+\textbf{Advantages:}
+\begin{itemize}[nosep]
+    \item \textbf{Equal exposure per bin:} Each bin has the same number of policyholders, ensuring statistical stability---every cohort has enough data points for reliable expected cost estimates and narrow confidence intervals.
+    \item \textbf{No empty bins:} By construction, every bin is populated, avoiding the sparse-cell problem.
+    \item \textbf{Natural ranking preservation:} The monotone ordering of the model output is preserved across bins.
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 16
+% =====================================================
+\section*{Question 16: Equal-Interval Binning Challenges \marks{3}}
+\addcontentsline{toc}{section}{Question 16}
+\setcounter{section}{16}
+
+In the dual modelling approach, what are the challenges of binning individuals by frequency and severity model deciles where the models' output range is broken into 10 equal intervals, and the individuals belonging to each range are binned? What are the advantages?
+
+\answer
+
+\textbf{Method:} Take the full output range $[\min, \max]$ of the predicted frequency (and severity) and divide it into 10 equal-width intervals. Assign individuals to bins based on which interval their score falls into.
+
+\textbf{Challenges:}
+\begin{itemize}[nosep]
+    \item \textbf{Highly unequal bin sizes:} Insurance prediction scores are typically right-skewed (most people are low-risk). Equal-width bins will concentrate the vast majority of individuals into 1--2 low-score bins, while high-score bins may contain very few individuals (or even be empty).
+    \item \textbf{Empty or sparse bins:} High-risk bins may have too few observations for reliable expected cost estimation, leading to unstable premium calculations with wide confidence intervals.
+    \item \textbf{Poor discrimination in dense regions:} The bins where most individuals fall (low-risk) are too coarse---lumping together individuals with meaningfully different risk profiles.
+\end{itemize}
+
+\textbf{Advantages:}
+\begin{itemize}[nosep]
+    \item \textbf{Stable bin boundaries:} The bin edges are determined by the model's output range, not by the data distribution. They remain fixed even when the population changes, enabling consistent pricing over time.
+    \item \textbf{Equal risk spread per bin:} Each bin covers the same range of predicted risk, so individuals within a bin are more homogeneous in terms of predicted score (if the bin is populated).
+    \item \textbf{Interpretability:} The bins have clear, fixed meaning (e.g., ``predicted frequency 0.0--0.1''), making them easier to explain to regulators and stakeholders.
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 17
+% =====================================================
+\section*{Question 17: Isotonic Regression Within vs Across Bins \marks{2}}
+\addcontentsline{toc}{section}{Question 17}
+\setcounter{section}{17}
+
+In the dual modelling approach, under what scenarios should isotonic regression be applied within bins vs across bins to achieve stabilization?
+
+\answer
+
+\textbf{Isotonic Regression} fits a monotonically non-decreasing (or non-increasing) function to data---it is a calibration tool that enforces ordering constraints.
+
+\textbf{Within Bins} (apply isotonic regression to individuals inside each cohort):
+\begin{itemize}[nosep]
+    \item \textbf{When:} The predicted scores within a single bin show \textbf{pricing inversions}---e.g., individuals with higher predicted risk are assigned lower premiums than those with lower predicted risk within the same cohort.
+    \item \textbf{Purpose:} Smooth out non-monotonicity \emph{inside} a cohort. Ensures that within a given risk cell, the premium ordering respects the model's risk ranking.
+    \item \textbf{Typical use:} Apply to the severity model's predictions within each frequency decile (log-link calibration for severity).
+\end{itemize}
+
+\textbf{Across Bins} (apply isotonic regression to the cohort-level expected costs):
+\begin{itemize}[nosep]
+    \item \textbf{When:} The \textbf{cohort-level} expected costs ($\hat{C} = \hat{\lambda} \times \hat{\mu}$) violate monotonicity across the risk grid---e.g., a ``higher risk'' cohort has a lower expected cost than a ``lower risk'' cohort.
+    \item \textbf{Purpose:} Enforce that the premium structure is globally monotone---higher predicted risk always maps to higher (or equal) premiums across the entire grid.
+    \item \textbf{Typical use:} After constructing the $10 \times 10$ cohort grid, apply isotonic regression across cohort means to eliminate any cross-cohort inversions that arose from sampling noise or model imprecision.
+\end{itemize}
+
+\bigskip
+
+\end{document}
