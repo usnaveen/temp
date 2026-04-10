@@ -547,4 +547,587 @@ In the dual modelling approach, under what scenarios should isotonic regression 
 
 \bigskip
 
+% =====================================================
+%  FORMULA QUESTIONS
+% =====================================================
+
+% =====================================================
+% QUESTION 5
+% =====================================================
+\section*{Question 5: Risky + Risk-Free Asset Mix \marks{2}}
+\addcontentsline{toc}{section}{Question 5}
+\setcounter{section}{5}
+
+If I mix a risky asset ($y$ units) with a risk-free asset ($1-y$) units, then what is the expected return of the portfolio and the variance? (Note: define the terms.)
+
+\answer
+
+Let:
+\begin{itemize}[nosep]
+    \item $R_p$ = portfolio return, $R_a$ = risky asset return, $R_f$ = risk-free rate
+    \item $\mu_a = E(R_a)$ = expected return of the risky asset
+    \item $\sigma_a$ = standard deviation (volatility) of the risky asset
+    \item $y$ = fraction invested in the risky asset, $(1-y)$ = fraction in the risk-free asset
+\end{itemize}
+
+\textbf{Expected Return:}
+\begin{align}
+E(R_p) &= y \cdot E(R_a) + (1-y) \cdot R_f \nonumber \\
+       &= R_f + y(\mu_a - R_f)
+\end{align}
+
+This is the equation of the \textbf{Capital Allocation Line (CAL)}: a linear relationship between allocation $y$ and expected return.
+
+\textbf{Variance:}
+
+Since $R_f$ is constant (zero variance, zero covariance with anything):
+\begin{align}
+\text{Var}(R_p) &= y^2 \cdot \text{Var}(R_a) + (1-y)^2 \cdot \underbrace{\text{Var}(R_f)}_{=\,0} + 2y(1-y)\underbrace{\text{Cov}(R_a, R_f)}_{=\,0} \nonumber \\
+                &= y^2 \sigma_a^2
+\end{align}
+
+\textbf{Standard Deviation:}
+\[
+\sigma_p = y \cdot \sigma_a
+\]
+
+This means risk scales \emph{linearly} with the allocation to the risky asset. Combining with the expected return equation, we can write:
+\[
+E(R_p) = R_f + \underbrace{\frac{\mu_a - R_f}{\sigma_a}}_{\text{Sharpe Ratio}} \cdot \sigma_p
+\]
+which is the CAL in mean--standard deviation space.
+
+\bigskip
+% =====================================================
+% QUESTION 6
+% =====================================================
+\section*{Question 6: Two Risky Assets Mix \marks{2}}
+\addcontentsline{toc}{section}{Question 6}
+\setcounter{section}{6}
+
+If you mix two risky assets, what is the expected return and standard deviation of the portfolio? Use $R_1, R_2$: expected returns; $\sigma_1, \sigma_2$: standard deviations; $\rho_{12}$: correlation coefficient; and $w$ and $(1-w)$ as weights.
+
+\answer
+
+\textbf{Expected Return:}
+\[
+E(R_p) = w \cdot R_1 + (1-w) \cdot R_2
+\]
+
+\textbf{Variance:}
+\begin{align}
+\sigma_p^2 &= w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2\rho_{12}
+\end{align}
+
+\textbf{Standard Deviation:}
+\[
+\sigma_p = \sqrt{w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2\rho_{12}}
+\]
+
+\textbf{Key observations:}
+\begin{itemize}[nosep]
+    \item If $\rho_{12} = +1$: $\sigma_p = |w\sigma_1 + (1-w)\sigma_2|$ --- no diversification benefit, risk is a weighted average.
+    \item If $\rho_{12} = -1$: $\sigma_p = |w\sigma_1 - (1-w)\sigma_2|$ --- risk can be driven to \emph{zero} (see Q8).
+    \item If $\rho_{12} = 0$: $\sigma_p = \sqrt{w^2\sigma_1^2 + (1-w)^2\sigma_2^2}$ --- diversification benefit exists.
+    \item For any $\rho_{12} < 1$, the portfolio standard deviation is \emph{strictly less than} the weighted average of individual standard deviations. This is the mathematical basis of diversification.
+\end{itemize}
+
+\bigskip
+
+% =====================================================
+%  DERIVATION QUESTIONS
+% =====================================================
+
+% =====================================================
+% QUESTION 7
+% =====================================================
+\section*{Question 7: Derive the Minimum Variance Portfolio \marks{3}}
+\addcontentsline{toc}{section}{Question 7}
+\setcounter{section}{7}
+
+Derive the minimum variance portfolio:
+\[
+w_1^* = \frac{\sigma_2^2 - \sigma_1\sigma_2\rho}{\sigma_1^2 + \sigma_2^2 - 2\sigma_1\sigma_2\rho}
+\]
+
+\answer
+
+From Q6, the portfolio variance with weights $w$ and $(1-w)$ is:
+\[
+\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2\rho
+\]
+
+To minimize, take the derivative with respect to $w$ and set it to zero:
+\[
+\frac{d\,\sigma_p^2}{dw} = 2w\sigma_1^2 - 2(1-w)\sigma_2^2 + 2(1-2w)\sigma_1\sigma_2\rho = 0
+\]
+
+Expanding:
+\[
+2w\sigma_1^2 - 2\sigma_2^2 + 2w\sigma_2^2 + 2\sigma_1\sigma_2\rho - 4w\sigma_1\sigma_2\rho = 0
+\]
+
+Collecting terms with $w$:
+\[
+w\bigl(2\sigma_1^2 + 2\sigma_2^2 - 4\sigma_1\sigma_2\rho\bigr) = 2\sigma_2^2 - 2\sigma_1\sigma_2\rho
+\]
+
+Dividing both sides by 2:
+\[
+w\bigl(\sigma_1^2 + \sigma_2^2 - 2\sigma_1\sigma_2\rho\bigr) = \sigma_2^2 - \sigma_1\sigma_2\rho
+\]
+
+Therefore:
+\[
+\boxed{w_1^* = \frac{\sigma_2^2 - \sigma_1\sigma_2\rho}{\sigma_1^2 + \sigma_2^2 - 2\sigma_1\sigma_2\rho}}
+\]
+
+\textbf{Verification:} The second derivative is $2(\sigma_1^2 + \sigma_2^2 - 2\sigma_1\sigma_2\rho) = 2\,\text{Var}(R_1 - R_2) > 0$ (for $\rho < 1$), confirming this is a minimum.
+
+\bigskip
+% =====================================================
+% QUESTION 8
+% =====================================================
+\section*{Question 8: Perfect Negative Correlation $\Rightarrow$ Risk-Free Portfolio \marks{3}}
+\addcontentsline{toc}{section}{Question 8}
+\setcounter{section}{8}
+
+Show that if the assets are perfectly negatively correlated, we can get a risk-free portfolio. What are the optimal weights?
+
+\answer
+
+Set $\rho = -1$ in the two-asset portfolio variance formula:
+\begin{align}
+\sigma_p^2 &= w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_1\sigma_2(-1) \nonumber \\
+           &= w^2\sigma_1^2 + (1-w)^2\sigma_2^2 - 2w(1-w)\sigma_1\sigma_2 \nonumber \\
+           &= \bigl[w\sigma_1 - (1-w)\sigma_2\bigr]^2
+\end{align}
+
+This is a perfect square! Setting $\sigma_p^2 = 0$:
+\[
+w\sigma_1 - (1-w)\sigma_2 = 0
+\]
+\[
+w\sigma_1 = (1-w)\sigma_2 = \sigma_2 - w\sigma_2
+\]
+\[
+w(\sigma_1 + \sigma_2) = \sigma_2
+\]
+
+\[
+\boxed{w^* = \frac{\sigma_2}{\sigma_1 + \sigma_2}, \qquad (1-w^*) = \frac{\sigma_1}{\sigma_1 + \sigma_2}}
+\]
+
+\textbf{Verification using Q7's formula with $\rho = -1$:}
+\[
+w_1^* = \frac{\sigma_2^2 - \sigma_1\sigma_2(-1)}{\sigma_1^2 + \sigma_2^2 - 2\sigma_1\sigma_2(-1)} = \frac{\sigma_2^2 + \sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 + 2\sigma_1\sigma_2} = \frac{\sigma_2(\sigma_2 + \sigma_1)}{(\sigma_1 + \sigma_2)^2} = \frac{\sigma_2}{\sigma_1 + \sigma_2} \;\checkmark
+\]
+
+\textbf{Intuition:} When $\rho = -1$, the two assets move in exactly opposite directions. By weighting them inversely proportional to their volatilities, the gains in one asset \emph{exactly} offset the losses in the other, creating a \textbf{perfectly hedged}, risk-free portfolio. This portfolio must earn $R_f$ by the no-arbitrage principle.
+
+\bigskip
+% =====================================================
+% QUESTION 13
+% =====================================================
+\section*{Question 13: EMI Formula Derivation \marks{3}}
+\addcontentsline{toc}{section}{Question 13}
+\setcounter{section}{13}
+
+Formulate the expression for the Equal Monthly Installment (EMI) amount $E$, given that $P$ is the principal, $r$ is the monthly interest rate, and $n$ is the total number of months for repayment. Also, derive the calculation of EMI amount $E$.
+
+\answer
+
+\textbf{Setup:} A borrower takes a loan of principal $P$ and repays it in $n$ equal monthly installments of amount $E$. The monthly interest rate is $r$.
+
+\textbf{The EMI Formula:}
+\[
+\boxed{E = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1}}
+\]
+
+\textbf{Derivation:}
+
+Each EMI payment $E$ is made at the end of months $1, 2, \ldots, n$. The present value of all payments must equal the principal $P$ (fair pricing / no-arbitrage):
+\[
+P = \frac{E}{(1+r)^1} + \frac{E}{(1+r)^2} + \cdots + \frac{E}{(1+r)^n}
+\]
+
+Factor out $E$:
+\[
+P = E \sum_{k=1}^{n} \frac{1}{(1+r)^k}
+\]
+
+The sum is a geometric series with first term $a = \frac{1}{1+r}$ and common ratio $a = \frac{1}{1+r}$:
+\[
+\sum_{k=1}^{n} \frac{1}{(1+r)^k} = \frac{1}{1+r} \cdot \frac{1 - \left(\frac{1}{1+r}\right)^n}{1 - \frac{1}{1+r}}
+\]
+
+Simplify the denominator: $1 - \frac{1}{1+r} = \frac{r}{1+r}$.
+\[
+= \frac{1}{1+r} \cdot \frac{1 - (1+r)^{-n}}{\frac{r}{1+r}} = \frac{1}{r}\left[1 - (1+r)^{-n}\right] = \frac{(1+r)^n - 1}{r(1+r)^n}
+\]
+
+Substituting back:
+\[
+P = E \cdot \frac{(1+r)^n - 1}{r(1+r)^n}
+\]
+
+Solving for $E$:
+\[
+\boxed{E = P \cdot \frac{r(1+r)^n}{(1+r)^n - 1}}
+\]
+
+\textbf{Interpretation:} The factor $\frac{r(1+r)^n}{(1+r)^n - 1}$ converts a present lump sum into $n$ equal future payments at rate $r$. As $n \to \infty$, $E \to P \cdot r$ (interest-only payments). As $r \to 0$, $E \to P/n$ (simple equal division).
+
+\bigskip
+% =====================================================
+% QUESTION 26
+% =====================================================
+\section*{Question 26: Time Reduces Risk --- Mathematical Derivation \marks{3}}
+\addcontentsline{toc}{section}{Question 26}
+\setcounter{section}{26}
+
+In traditional goal-centric investing, the standard application suggests moving towards zero risk if you need the money in less than 3 years. Derive and explain the mathematical relationship that justifies why ``time reduces risk'' in this traditional framework.
+
+\answer
+
+\textbf{Setup:} Assume an asset has i.i.d.\ annual log returns with mean $\mu$ and standard deviation $\sigma$. Over $t$ years, the cumulative log return is the sum of $t$ independent annual returns.
+
+\textbf{Growth of Expected Cumulative Return:}
+
+The expected cumulative return over $t$ years:
+\[
+E[\text{cumulative return}] = \mu \cdot t
+\]
+Expected return grows \textbf{linearly} with time.
+
+\textbf{Growth of Cumulative Risk:}
+
+The standard deviation of the cumulative return over $t$ years (sum of $t$ i.i.d.\ variables):
+\[
+\sigma_{\text{cumulative}} = \sigma \cdot \sqrt{t}
+\]
+Risk grows only as the \textbf{square root} of time.
+
+\textbf{The Key Ratio --- ``Risk per Unit Return'':}
+
+Define the \emph{difficulty} of achieving a target as the ratio of risk to expected return:
+\[
+\text{Difficulty} = \frac{\sigma_{\text{cumulative}}}{E[\text{cumulative return}]} = \frac{\sigma\sqrt{t}}{\mu \cdot t} = \frac{\sigma}{\mu} \cdot \frac{1}{\sqrt{t}}
+\]
+
+\[
+\boxed{\text{Difficulty} \propto \frac{1}{\sqrt{t}}}
+\]
+
+\textbf{Interpretation:}
+\begin{itemize}[nosep]
+    \item As $t$ increases, the difficulty \emph{decreases} as $1/\sqrt{t}$---\textbf{time reduces risk} relative to expected return.
+    \item The expected return ($\mu t$) outruns the risk ($\sigma\sqrt{t}$) because linear growth dominates square-root growth.
+    \item For \textbf{short horizons} ($t < 3$ years), $\sigma\sqrt{t}$ is large relative to $\mu t$, meaning the risk of missing the target is high. This is why the standard advice is to use near-zero-risk instruments (FDs, liquid funds) for short-term goals.
+    \item For \textbf{long horizons} ($t \gg 1$), the signal ($\mu t$) dominates the noise ($\sigma\sqrt{t}$), making equity (high $\mu$, high $\sigma$) increasingly attractive.
+\end{itemize}
+
+\textbf{Equivalently}, using a Z-score framework: the probability of reaching a target $G$ at time $t$ with initial investment growing at rate $\mu$ with volatility $\sigma$ improves with $t$ because:
+\[
+Z = \frac{\mu t - \ln(G/W_0)}{\sigma\sqrt{t}}
+\]
+increases with $t$ (for feasible goals where $\mu > \ln(G/W_0)/t$), meaning the probability $\Phi(Z)$ of success increases over time.
+
+\bigskip
+
+% =====================================================
+%  CALCULATION QUESTIONS
+% =====================================================
+
+% =====================================================
+% QUESTION 3
+% =====================================================
+\section*{Question 3: Alpha Fund --- CAPM, Sharpe Ratio, Analysis \marks{5}}
+\addcontentsline{toc}{section}{Question 3}
+\setcounter{section}{3}
+
+An actively managed ``Alpha Fund'' provides the following data:
+\begin{itemize}[nosep]
+    \item Fund Return ($R_p$): 14\% \quad Fund Beta ($\beta_p$): 1.2 \quad Fund Std.\ Dev ($\sigma_p$): 25\%
+    \item Market Return ($R_m$): 12\% \quad Market Std.\ Dev ($\sigma_m$): 15\%
+    \item Risk-Free Rate ($R_f$): 5\%
+\end{itemize}
+
+\subsection{Calculate the required rate of return using CAPM.}
+
+\answer
+
+\[
+E(R_p) = R_f + \beta_p(R_m - R_f) = 5\% + 1.2 \times (12\% - 5\%) = 5\% + 1.2 \times 7\% = 5\% + 8.4\%
+\]
+\[
+\boxed{E(R_p) = 13.4\%}
+\]
+
+The fund's \textbf{actual} return is 14\%, which exceeds the CAPM-required return of 13.4\%.
+
+\textbf{Alpha} $= R_p - E(R_p) = 14\% - 13.4\% = +0.6\%$. The fund generates positive alpha.
+
+\subsection{Calculate the Sharpe Ratio for both the Fund and the Market Index.}
+
+\answer
+
+\[
+\text{Sharpe Ratio (Fund)} = \frac{R_p - R_f}{\sigma_p} = \frac{14\% - 5\%}{25\%} = \frac{9\%}{25\%} = \boxed{0.36}
+\]
+
+\[
+\text{Sharpe Ratio (Market)} = \frac{R_m - R_f}{\sigma_m} = \frac{12\% - 5\%}{15\%} = \frac{7\%}{15\%} = \boxed{0.467}
+\]
+
+\subsection{Why might the Market Index be the superior choice despite the fund's positive Alpha?}
+
+\answer
+
+Despite generating positive alpha ($+0.6\%$), the Alpha Fund has a \textbf{lower Sharpe Ratio} (0.36) than the Market Index (0.467).
+
+\textbf{What this means:} The Sharpe Ratio measures \emph{reward per unit of total risk}. While the fund earns more return per unit of \emph{systematic} risk (positive alpha), it takes on substantially more \emph{total} risk ($\sigma_p = 25\%$ vs $\sigma_m = 15\%$).
+
+\textbf{When the fund is your entire portfolio:}
+\begin{itemize}[nosep]
+    \item You bear \emph{all} of the fund's risk---both systematic and idiosyncratic.
+    \item The relevant measure is the Sharpe Ratio (total risk), not alpha (systematic risk only).
+    \item For every unit of total risk you take, the market gives you $0.467$ units of excess return, while the fund gives you only $0.36$.
+\end{itemize}
+
+\textbf{If the fund were just a component} of a larger diversified portfolio, its idiosyncratic risk would be partially diversified away, and alpha would be the appropriate measure. But as your \emph{entire} portfolio, the Market Index offers a better risk--return trade-off.
+
+Put differently: you could invest in the Market Index with leverage (borrow at $R_f$ and buy more market) to achieve 14\% return at lower total risk than the Alpha Fund, because the market's CAL has a steeper slope.
+
+\bigskip
+% =====================================================
+% QUESTION 9
+% =====================================================
+\section*{Question 9: Double Auction / Clearing Price \marks{5}}
+\addcontentsline{toc}{section}{Question 9}
+\setcounter{section}{9}
+
+In a double auction system (like NASDAQ/NYSE opening and closing crosses), the exchange collects all buy and sell orders and finds a single Clearing Price.
+
+\textbf{Buy Orders (Demand):}
+\begin{itemize}[nosep]
+    \item B1: Market Order --- Buy 1,000 shares
+    \item B2: Limit Order --- Buy 500 shares at \$10.30
+    \item B3: Limit Order --- Buy 500 shares at \$10.20
+    \item B4: Limit Order --- Buy 3,000 shares at \$10.10
+    \item B5: Limit Order --- Buy 5,000 shares at \$10.00 (Bargain hunters)
+\end{itemize}
+
+\textbf{Sell Orders (Supply):}
+\begin{itemize}[nosep]
+    \item S1: Market Order --- Sell 1,000 shares
+    \item S2: Limit Order --- Sell 500 shares at \$10.00
+    \item S3: Limit Order --- Sell 3,500 shares at \$10.10
+    \item S4: Limit Order --- Sell 4,000 shares at \$10.20 (Holding out for a high price)
+    \item S5: Limit Order --- Sell 2,000 shares at \$10.30
+\end{itemize}
+
+\answer
+
+The clearing price maximizes the total executed volume. We evaluate each candidate price:
+
+\textbf{Principle:} At price $P$:
+\begin{itemize}[nosep]
+    \item Eligible buyers: market orders + limit orders with limit $\geq P$
+    \item Eligible sellers: market orders + limit orders with limit $\leq P$
+    \item Executed volume $= \min(\text{total buy volume}, \text{total sell volume})$
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{Price} & \textbf{Eligible Buy Orders} & \textbf{Buy Vol} & \textbf{Eligible Sell Orders} & \textbf{Sell Vol} \\
+\midrule
+\$10.00 & B1+B2+B3+B4+B5 & 10,000 & S1+S2 & 1,500 \\
+\$10.10 & B1+B2+B3+B4 & 5,000 & S1+S2+S3 & 5,000 \\
+\$10.20 & B1+B2+B3 & 2,000 & S1+S2+S3+S4 & 9,000 \\
+\$10.30 & B1+B2 & 1,500 & S1+S2+S3+S4+S5 & 11,000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Price} & \textbf{Executed Volume} $= \min(\text{Buy, Sell})$ & \textbf{Imbalance} \\
+\midrule
+\$10.00 & $\min(10000, 1500) = 1{,}500$ & 8,500 excess buy \\
+\$10.10 & $\min(5000, 5000) = \mathbf{5{,}000}$ & \textbf{0 (perfect match)} \\
+\$10.20 & $\min(2000, 9000) = 2{,}000$ & 7,000 excess sell \\
+\$10.30 & $\min(1500, 11000) = 1{,}500$ & 9,500 excess sell \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Answer: The clearing price is \$10.10} (option b), which maximizes executed volume at \textbf{5,000 shares} with zero imbalance.
+
+\textbf{Executed orders at \$10.10:}
+\begin{itemize}[nosep]
+    \item \textbf{Buy side:} B1 (1,000), B2 (500), B3 (500), B4 (3,000) $= 5{,}000$ shares
+    \item \textbf{Sell side:} S1 (1,000), S2 (500), S3 (3,500) $= 5{,}000$ shares
+\end{itemize}
+
+\textbf{Cancellations (unexecuted orders):}
+\begin{itemize}[nosep]
+    \item B5: 5,000 shares (limit \$10.00 $<$ clearing price \$10.10 --- buyer unwilling to pay)
+    \item S4: 4,000 shares (limit \$10.20 $>$ clearing price \$10.10 --- seller wants more)
+    \item S5: 2,000 shares (limit \$10.30 $>$ clearing price \$10.10 --- seller wants more)
+    \item Total cancelled: 11,000 shares
+\end{itemize}
+
+\textbf{Market Open/Close Price = \$10.10}
+
+\bigskip
+% =====================================================
+% QUESTION 10
+% =====================================================
+\section*{Question 10: ETF NAV Calculation \marks{2}}
+\addcontentsline{toc}{section}{Question 10}
+\setcounter{section}{10}
+
+A fund manager dictates that one Creation/Redemption Unit consists of exactly 50,000 ETF shares. For each unit the fund holds:
+\begin{itemize}[nosep]
+    \item Stock A: 10,000 shares trading at \$150.00 per share
+    \item Stock B: 5,000 shares trading at \$200.00 per share
+    \item Stock C: 20,000 shares trading at \$50.00 per share
+    \item \$50,000 of cash (accumulated from dividends)
+\end{itemize}
+
+What is the NAV or net asset value of the ETF?
+
+\answer
+
+\textbf{Step 1: Total Asset Value of one Creation Unit}
+\begin{align}
+\text{Stock A} &= 10{,}000 \times \$150.00 = \$1{,}500{,}000 \nonumber \\
+\text{Stock B} &= 5{,}000 \times \$200.00 = \$1{,}000{,}000 \nonumber \\
+\text{Stock C} &= 20{,}000 \times \$50.00 = \$1{,}000{,}000 \nonumber \\
+\text{Cash} &= \$50{,}000 \nonumber \\[6pt]
+\textbf{Total} &= \$1{,}500{,}000 + \$1{,}000{,}000 + \$1{,}000{,}000 + \$50{,}000 = \$3{,}550{,}000 \nonumber
+\end{align}
+
+\textbf{Step 2: NAV per ETF share}
+\[
+\text{NAV} = \frac{\text{Total Asset Value}}{\text{Number of ETF shares}} = \frac{\$3{,}550{,}000}{50{,}000}
+\]
+
+\[
+\boxed{\text{NAV} = \$71.00 \text{ per share}}
+\]
+
+\bigskip
+% =====================================================
+% QUESTION 24
+% =====================================================
+\section*{Question 24: Goal-Based Investing with Uniform Distribution \marks{3}}
+\addcontentsline{toc}{section}{Question 24}
+\setcounter{section}{24}
+
+You have exactly one year to grow an INR 10 Lakh portfolio to a target of INR 12 Lakh. You must choose between two assets whose returns follow a uniform distribution:
+\begin{itemize}[nosep]
+    \item Asset X: Returns 6\% on average from the range of $+4\%$ to $+8\%$.
+    \item Asset Y: Returns 10\% on average from the range of $-10\%$ to $+30\%$.
+\end{itemize}
+
+Calculate the likelihood of reaching the goal for each asset and discuss your choice.
+
+\answer
+
+\textbf{Required return:}
+\[
+r^* = \frac{12{,}00{,}000 - 10{,}00{,}000}{10{,}00{,}000} = 20\%
+\]
+
+\textbf{Asset X:} $R_X \sim \text{Uniform}(4\%, 8\%)$
+
+The maximum possible return is $8\% < 20\%$.
+
+\[
+\boxed{P(R_X \geq 20\%) = 0}
+\]
+
+Asset X \textbf{cannot} reach the goal under any scenario.
+
+\textbf{Asset Y:} $R_Y \sim \text{Uniform}(-10\%, 30\%)$
+
+\[
+P(R_Y \geq 20\%) = \frac{30\% - 20\%}{30\% - (-10\%)} = \frac{10\%}{40\%} = \boxed{0.25 = 25\%}
+\]
+
+\textbf{Discussion:}
+
+\begin{itemize}[nosep]
+    \item Asset X has zero probability of reaching the target---it is a guaranteed failure for this goal despite being a ``safer'' asset.
+    \item Asset Y has a 25\% chance of success. While it also carries downside risk (up to $-10\%$), it is the \textbf{only viable choice}.
+    \item This illustrates a core principle of \textbf{goal-centric investing}: the ``right'' asset depends on the \emph{goal}, not just on risk/return in isolation. A low-volatility asset is not always the best choice---if the goal is ambitious relative to the asset's return range, a higher-volatility asset with sufficient upside is mathematically necessary.
+    \item From the slides' ``target difficulty'' framework: the goal here is \emph{difficult} (requires 20\% when the safe asset averages 6\%), so the investor must accept volatility to have any chance of success.
+\end{itemize}
+
+\bigskip
+% =====================================================
+% QUESTION 25
+% =====================================================
+\section*{Question 25: Maximize Terminal Wealth with Normal Returns \marks{3}}
+\addcontentsline{toc}{section}{Question 25}
+\setcounter{section}{25}
+
+You have exactly 20 years until your financial goal comes due. Your primary objective is to maximize terminal wealth. You must choose between two assets with normally distributed annual returns:
+\begin{itemize}[nosep]
+    \item Asset X: Average annual return of 6\%, standard deviation of 2\%.
+    \item Asset Y: Average annual return of 10\%, standard deviation of 15\%.
+\end{itemize}
+
+\answer
+
+\textbf{Over 20 years} (assuming i.i.d.\ annual returns), the cumulative return parameters are:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \textbf{Asset X} & \textbf{Asset Y} \\
+\midrule
+Expected cumulative return: $\mu \times t$ & $6\% \times 20 = 120\%$ & $10\% \times 20 = 200\%$ \\
+Cumulative std dev: $\sigma \times \sqrt{t}$ & $2\% \times \sqrt{20} = 8.94\%$ & $15\% \times \sqrt{20} = 67.08\%$ \\
+Sharpe Ratio: $\mu/\sigma$ & $6/2 = 3.0$ & $10/15 = 0.667$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Analysis:}
+
+The objective is to \textbf{maximize terminal wealth}, not to minimize risk or hit a specific target.
+
+\textbf{Expected terminal wealth} (using compound growth approximation with initial wealth $W_0$):
+\begin{itemize}[nosep]
+    \item Asset X: $W_0 \times (1.06)^{20} = W_0 \times 3.207$ (expected $\approx 3.2\times$ growth)
+    \item Asset Y: $W_0 \times (1.10)^{20} = W_0 \times 6.727$ (expected $\approx 6.7\times$ growth)
+\end{itemize}
+
+Asset Y's expected terminal wealth is \textbf{more than double} that of Asset X.
+
+\textbf{The role of time:}
+
+Using the ``time reduces risk'' principle from Q26:
+\[
+\text{Difficulty}_X = \frac{\sigma}{\mu\sqrt{t}} = \frac{2}{6\sqrt{20}} = 0.075 \qquad \text{Difficulty}_Y = \frac{15}{10\sqrt{20}} = 0.335
+\]
+
+While Asset Y has higher difficulty per unit time, over 20 years the cumulative return ($200\%$) substantially exceeds the cumulative risk ($67\%$). The probability of Asset Y underperforming Asset X over 20 years is low.
+
+\textbf{Choice: Asset Y.}
+
+When the objective is \emph{maximizing} terminal wealth over a long horizon (20 years), the higher expected return dominates. The long time horizon allows the ``signal'' ($\mu t = 200\%$) to separate from the ``noise'' ($\sigma\sqrt{t} = 67\%$). Asset Y's higher expected growth compounds over 20 years to produce substantially greater wealth, and the 20-year horizon provides sufficient time for the law of large numbers to work in the investor's favor.
+
+Note: if the objective were to \emph{guarantee} a specific target (as in Q24), the analysis would depend on the target level. But for pure wealth maximization, the higher-return asset is the rational choice over a long horizon.
+
+\bigskip
+
 \end{document}
